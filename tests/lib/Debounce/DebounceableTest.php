@@ -12,15 +12,16 @@ namespace Tests\Debounce;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Reyesoft\ReactiveLaravelJobs\Debounce\Debounceable;
 use Reyesoft\ReactiveLaravelJobs\Debounce\DebouncedDispatch;
 use Tests\TestCase;
 
 /**
  * @internal
- * @covers \Reyesoft\ReactiveLaravelJobs\Debounce\Debounceable
- * @covers \Reyesoft\ReactiveLaravelJobs\Debounce\DebouncedDispatch
  */
+#[CoversClass(\Reyesoft\ReactiveLaravelJobs\Debounce\Debounceable::class)]
+#[CoversClass(\Reyesoft\ReactiveLaravelJobs\Debounce\DebouncedDispatch::class)]
 final class DebounceableTest extends TestCase
 {
     public function testCreateDebounceableJob(): void

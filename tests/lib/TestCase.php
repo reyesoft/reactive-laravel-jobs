@@ -39,6 +39,7 @@ abstract class TestCase extends BaseTestCase
     protected function tearDown(): void
     {
         $this->response = new TestResponse(new Response());
+        parent::tearDown();
     }
 
     /**
