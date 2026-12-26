@@ -1,36 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/6.5/phpunit.xsd"
-         cacheResult="true"
-         cacheResultFile="bootstrap/cache/.phpunit.result.cache"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         cacheDirectory="bootstrap/cache/phpunit"
          backupGlobals="true"
-         backupStaticAttributes="false"
          bootstrap="vendor/autoload.php"
          colors="true"
-         printerClass="Codedungeon\PHPUnitPrettyResultPrinter\Printer"
-         convertErrorsToExceptions="true"
-         convertNoticesToExceptions="true"
-         convertWarningsToExceptions="true"
-         beStrictAboutCoversAnnotation="false"
          beStrictAboutOutputDuringTests="true"
-         beStrictAboutTodoAnnotatedTests="true"
          processIsolation="false"
          stopOnFailure="true">
+    <coverage>
+        <report>
+            <html outputDirectory="bootstrap/cache/reports/coverage" lowUpperBound="55" highLowerBound="85"/>
+            <clover outputFile="bootstrap/cache/clover.xml"/>
+        </report>
+    </coverage>
     <logging>
-        <log type="coverage-html" target="bootstrap/cache/reports/coverage" lowUpperBound="55" highLowerBound="85" />
-        <log type="coverage-clover" target="bootstrap/cache/clover.xml"/>
-        <log type="testdox-text" target="bootstrap/cache/reports/executed.txt"/>
+        <testdoxText outputFile="bootstrap/cache/reports/executed.txt"/>
     </logging>
     <testsuites>
         <testsuite name="Application Test Suite">
             <directory suffix="Test.php">./tests/</directory>
         </testsuite>
     </testsuites>
-    <filter>
-        <whitelist processUncoveredFilesFromWhitelist="true">
+    <source>
+        <include>
             <directory suffix=".php">./src</directory>
-        </whitelist>
-    </filter>
+        </include>
+    </source>
     <php>
         <!-- los mismos que .env.testing -->
         <env name="DB_CONNECTION" value="testing"/>
